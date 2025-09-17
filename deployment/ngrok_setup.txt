@@ -1,0 +1,27 @@
+# ------------------------------------------
+# 🌐 Streamlit + ngrok Deployment Instructions
+# ------------------------------------------
+
+# 1️⃣ Install required packages
+pip install -r requirements.txt
+
+# 2️⃣ Authenticate ngrok (only once)
+# Sign up at https://dashboard.ngrok.com
+# Copy your token from: https://dashboard.ngrok.com/get-started/your-authtoken
+ngrok config add-authtoken YOUR_AUTHTOKEN_HERE
+
+# 3️⃣ Start the Streamlit app
+streamlit run ui/app.py
+
+# 4️⃣ In another terminal window, expose your app using ngrok:
+ngrok http 8501
+
+# 5️⃣ Open the public forwarding URL shown in your terminal (https://5d7b3ecdde74.ngrok-free.app )
+
+# ------------------------------------------
+# ✅ Notes
+# ------------------------------------------
+
+# - Make sure your app runs on port 8501 (default for Streamlit)
+# - Replace 'ui/app.py' with the correct path if it's different
+# - Keep both terminals running (Streamlit + ngrok)
